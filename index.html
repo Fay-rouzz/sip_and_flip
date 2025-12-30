@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sip & Flip - The Book Café: A cozy virtual space combining books and café culture">
+    <title>Sip & Flip - The Book Café</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚☕</text></svg>">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="#" class="logo-link" data-page="home">
+                    <h1 class="logo-text">Sip & Flip</h1>
+                    <p class="tagline">The Book Café</p>
+                </a>
+            </div>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item"><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                <li class="nav-item"><a href="#" class="nav-link" data-page="books">Books</a></li>
+                <li class="nav-item"><a href="#" class="nav-link" data-page="menu">Café Menu</a></li>
+                <li class="nav-item"><a href="#" class="nav-link" data-page="events">Events</a></li>
+                <li class="nav-item"><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                <li class="nav-item"><a href="#" class="nav-link" data-page="login">Login</a></li>
+                <li class="nav-item cart-icon">
+                    <a href="#" class="nav-link" id="cartToggle">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Reading Cart</h3>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart-message">Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="total-amount" id="cartTotal">$0.00</span>
+            </div>
+            <button class="btn checkout-btn" id="checkoutBtn">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main id="main-content">
+        <!-- Home Page Content (loaded by default) -->
+        <section id="home-page" class="page-content active">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="container hero-container">
+                    <div class="hero-content">
+                        <h2 class="hero-title">Where Stories Brew & Pages Turn</h2>
+                        <p class="hero-subtitle">Discover your next favorite book while enjoying our specialty coffee in a cozy virtual space.</p>
+                        <div class="hero-buttons">
+                            <a href="#" class="btn btn-primary" data-page="books">Browse Books</a>
+                            <a href="#" class="btn btn-secondary" data-page="menu">Order Coffee</a>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-book-open"></i>
+                            <i class="fas fa-coffee"></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Books Section -->
+            <section class="featured-section">
+                <div class="container">
+                    <h2 class="section-title">Featured Books</h2>
+                    <p class="section-subtitle">Curated selections for our reading community</p>
+                    
+                    <div class="featured-books" id="featuredBooks">
+                        <!-- Books loaded by JavaScript -->
+                    </div>
+                    
+                    <div class="text-center">
+                        <a href="#" class="btn btn-outline" data-page="books">View All Books</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Upcoming Events Section -->
+            <section class="events-section bg-light">
+                <div class="container">
+                    <h2 class="section-title">Upcoming Events</h2>
+                    <p class="section-subtitle">Join our literary community</p>
+                    
+                    <div class="events-grid" id="upcomingEvents">
+                        <!-- Events loaded by JavaScript -->
+                    </div>
+                    
+                    <div class="text-center">
+                        <a href="#" class="btn btn-primary" data-page="events">View All Events</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Newsletter Section -->
+            <section class="newsletter-section">
+                <div class="container">
+                    <div class="newsletter-content">
+                        <h3>Stay Updated</h3>
+                        <p>Subscribe to our newsletter for new arrivals, events, and special offers.</p>
+                         <form id="newsletterForm" class="newsletter-form" action="receive.php" method="post">
+    <input type="email" id="newsletterEmail" name="newsletterEmail" placeholder="Your email address" required>
+    <button type="submit" class="btn btn-primary">Subscribe</button>
+</form>
+
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Books Page Content -->
+        <section id="books-page" class="page-content">
+            <!-- Books Page Header -->
+            <section class="page-header">
+                <div class="container">
+                    <h1 class="page-title">Book Collection</h1>
+                    <p class="page-subtitle">Browse our curated selection of books available for purchase or rental</p>
+                </div>
+            </section>
+
+            <!-- Books Filter and Search -->
+            <section class="books-filter">
+                <div class="container">
+                    <div class="filter-controls">
+                        <div class="search-box">
+                            <input type="text" id="bookSearch" placeholder="Search books by title, author, or genre...">
+                            <button id="searchBtn" class="search-btn"><i class="fas fa-search"></i></button>
+                        </div>
+                        
+                        <div class="filter-options">
+                            <select id="categoryFilter" class="filter-select">
+                                <option value="all">All Categories</option>
+                                <option value="fiction">Fiction</option>
+                                <option value="non-fiction">Non-Fiction</option>
+                                <option value="secondhand">Secondhand</option>
+                                <option value="new-arrivals">New Arrivals</option>
+                            </select>
+                            
+                            <select id="sortBy" class="filter-select">
+                                <option value="default">Sort By</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="title">Title A-Z</option>
+                                <option value="author">Author A-Z</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Books Grid -->
+            <section class="books-section">
+                <div class="container">
+                    <div class="books-grid" id="booksGrid">
+                        <!-- Books loaded by JavaScript -->
+                    </div>
+                    
+                    <div class="loading-indicator" id="loadingIndicator">
+                        <div class="spinner"></div>
+                        <p>Loading books...</p>
+                    </div>
+                    
+                    <div class="no-results" id="noResults" style="display: none;">
+                        <i class="fas fa-book"></i>
+                        <h3>No books found</h3>
+                        <p>Try adjusting your search or filter criteria</p>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Café Menu Page Content -->
+        <section id="menu-page" class="page-content">
+            <!-- Menu Page Header -->
+            <section class="page-header">
+                <div class="container">
+                    <h1 class="page-title">Café Menu</h1>
+                    <p class="page-subtitle">Sip, savor, and enjoy our carefully crafted beverages and snacks</p>
+                </div>
+            </section>
+
+            <!-- Menu Categories -->
+            <section class="menu-section">
+                <div class="container">
+                    <div class="menu-categories">
+                        <button class="menu-category-btn active" data-category="coffee">Coffee</button>
+                        <button class="menu-category-btn" data-category="tea">Tea</button>
+                        <button class="menu-category-btn" data-category="pastries">Pastries</button>
+                        <button class="menu-category-btn" data-category="specials">Specials</button>
+                    </div>
+
+                    <!-- Coffee Menu -->
+                    <div class="menu-category-content active" id="coffee-menu">
+                        <h2 class="category-title">Coffee & Espresso</h2>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="menu-item-header">
+                                    <h3>Espresso</h3>
+                                    <span class="price">$3.50</span>
+                                </div>
+                                <p class="menu-item-description">A single shot of our rich, bold espresso</p>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-header">
+                                    <h3>Cappuccino</h3>
+                                    <span class="price">$4.75</span>
+                                </div>
+                                <p class="menu-item-description">Espresso with steamed milk and a thick layer of foam</p>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-header">
+                                    <h3>Latte</h3>
+                                    <span class="price">$5.25</span>
+                                </div>
+                                <p class="menu-item-description">Smooth espresso with steamed milk and light foam</p>
+                                <p class="menu-item-note">Available with vanilla, caramel, or hazelnut syrup</p>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-header">
+                                    <h3>Americano</h3>
+                                    <span class="price">$4.00</span>
+                                </div>
+                                <p class="menu-item-description">Espresso shots topped with hot water</p>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-header">
+                                    <h3>Mocha</h3>
+                                    <span class="price">$5.75</span>
+                                </div>
+                                <p class="menu-item-description">Espresso with chocolate syrup and steamed milk</p>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-header">
+                                    <h3>Cold Brew</h3>
+                                    <span class="price">$4.50</span>
+                                </div>
+                                <p class="menu-item-description">Slow-steeped cold coffee served over ice</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tea Menu -->
+                    <div class="menu-category-content" id="tea-menu">
+                        <h2 class="category-title">Tea Selection</h2>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="menu-item-header">
+                                    <h3>English Breakfast</h3>
+                                    <span class="price">$3.75</span>
+                                </div>
+                                <p class="menu-item-description">A robust, full-bodied black tea blend</p>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-header">
+                                    <h3>Earl Grey</h3>
+                                    <span class="price">$3.75</span>
+                                </div>
+                                <p class="menu-item-description">Black tea flavored with bergamot orange</p>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-header">
+                                    <h3>Green Tea</h3>
+                                    <span class="price">$3.50</span>
+                                </div>
+                                <p class="menu-item-description">Light and refreshing Japanese sencha</p>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-header">
+                                    <h3>Chamomile</h3>
+                                    <span class="price">$3.50</span>
+                                </div>
+                                <p class="menu-item-description">Soothing herbal tea perfect for relaxation</p>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-header">
+                                    <h3>Chai Latte</h3>
+                                    <span class="price">$5.00</span>
+                                </div>
+                                <p class="menu-item-description">Spiced tea with steamed milk</p>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-header">
+                                    <h3>Iced Tea</h3>
+                                    <span class="price">$3.25</span>
+                                </div>
+                                <p class="menu-item-description">Freshly brewed tea served over ice</p>
+                                <p class="menu-item-note">Choose from black, green, or herbal</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pastries Menu -->
+                    <div class="menu-category-content" id="pastries-menu">
+                        <h2 class="category-title">Pastries & Snacks</h2>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="menu-item-header">
+                                    <h3>Croissant</h3>
+                                    <span class="price">$3.50</span>
+                                </div>
+                                <p class="menu-item-description">Freshly baked butter croissant</p>
+                                <p class="menu-item-note">Available plain, almond, or chocolate</p>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-header">
+                                    <h3>Blueberry Muffin</h3>
+                                    <span class="price">$3.75</span>
+                                </div>
+                                <p class="menu-item-description">Moist muffin packed with fresh blueberries</p>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-header">
+                                    <h3>Chocolate Chip Cookie</h3>
+                                    <span class="price">$2.75</span>
+                                </div>
+                                <p class="menu-item-description">Warm, gooey cookie with dark chocolate chips</p>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-header">
+                                    <h3>Bagel with Cream Cheese</h3>
+                                    <span class="price">$4.50</span>
+                                </div>
+                                <p class="menu-item-description">Fresh bagel with your choice of spread</p>
+                                <p class="menu-item-note">Plain, everything, or sesame seed bagel</p>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-header">
+                                    <h3>Scone</h3>
+                                    <span class="price">$3.25</span>
+                                </div>
+                                <p class="menu-item-description">Traditional British scone</p>
+                                <p class="menu-item-note">Choose from currant, lemon, or cheese</p>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-header">
+                                    <h3>Brownie</h3>
+                                    <span class="price">$4.00</span>
+                                </div>
+                                <p class="menu-item-description">Rich, fudgy chocolate brownie</p>
+                                <p class="menu-item-note">Available with walnuts or caramel swirl</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Specials Menu -->
+                    <div class="menu-category-content" id="specials-menu">
+                        <h2 class="category-title">Weekly Specials</h2>
+                        <div class="special-banner">
+                            <i class="fas fa-star"></i>
+                            <h3>This Week's Feature</h3>
+                            <p>Book Lover's Special: Buy any book and get 20% off your beverage!</p>
+                        </div>
+                        <div class="menu-items">
+                            <div class="menu-item special-item">
+                                <div class="menu-item-header">
+                                    <h3>Spiced Pumpkin Latte</h3>
+                                    <span class="price">$6.25</span>
+                                    <span class="special-badge">Seasonal</span>
+                                </div>
+                                <p class="menu-item-description">Espresso with pumpkin spice and steamed milk</p>
+                            </div>
+                            <div class="menu-item special-item">
+                                <div class="menu-item-header">
+                                    <h3>Readers' Delight Platter</h3>
+                                    <span class="price">$12.50</span>
+                                </div>
+                                <p class="menu-item-description">Assorted pastries, cheese, and fruit for two</p>
+                                <p class="menu-item-note">Perfect for book club meetings</p>
+                            </div>
+                            <div class="menu-item special-item">
+                                <div class="menu-item-header">
+                                    <h3>Matcha Bookworm</h3>
+                                    <span class="price">$5.50</span>
+                                </div>
+                                <p class="menu-item-description">Premium matcha with honey and oat milk</p>
+                            </div>
+                        </div>
+                        
+                        <div class="order-notice">
+                            <i class="fas fa-info-circle"></i>
+                            <p>Online ordering coming soon! For now, visit us in-store to enjoy our menu.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Events Page Content -->
+        <section id="events-page" class="page-content">
+            <!-- Events Page Header -->
+            <section class="page-header">
+                <div class="container">
+                    <h1 class="page-title">Upcoming Events</h1>
+                    <p class="page-subtitle">Join our literary community for readings, workshops, and book clubs</p>
+                </div>
+            </section>
+
+            <!-- Events Filter -->
+            <section class="events-filter">
+                <div class="container">
+                    <div class="events-filter-controls">
+                        <button class="filter-btn active" data-filter="all">All Events</button>
+                        <button class="filter-btn" data-filter="upcoming">Upcoming</button>
+                        <button class="filter-btn" data-filter="book-club">Book Clubs</button>
+                        <button class="filter-btn" data-filter="workshop">Workshops</button>
+                        <button class="filter-btn" data-filter="reading">Readings</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Events Grid -->
+            <section class="events-main-section">
+                <div class="container">
+                    <div class="events-container" id="eventsContainer">
+                        <!-- Events loaded by JavaScript -->
+                    </div>
+                    
+                    <!-- Event Registration Modal -->
+                    <div class="modal" id="eventModal">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h3 id="modalEventTitle">Register for Event</h3>
+                                <button class="close-modal" id="closeModal">&times;</button>
+                            </div>
+                            <div class="modal-body">
+                                <form id="eventRegistrationForm">
+                                    <div class="form-group">
+                                        <label for="regName">Full Name *</label>
+                                        <input type="text" id="regName" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="regEmail">Email Address *</label>
+                                        <input type="email" id="regEmail" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="regPhone">Phone Number</label>
+                                        <input type="tel" id="regPhone">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="regGuests">Number of Guests</label>
+                                        <select id="regGuests">
+                                            <option value="1">1 (Just me)</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                            <option value="4">4</option>
+                                            <option value="5">5+</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="regComments">Special Requests or Comments</label>
+                                        <textarea id="regComments" rows="3"></textarea>
+                                    </div>
+                                    <div class="form-message" id="registrationMessage"></div>
+                                    <div class="modal-footer">
+                                        <button type="submit" class="btn btn-primary">Register Now</button>
+                                        <button type="button" class="btn btn-outline" id="cancelRegistration">Cancel</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Past Events Gallery -->
+            <section class="past-events bg-light">
+                <div class="container">
+                    <h2 class="section-title">Past Events Gallery</h2>
+                    <p class="section-subtitle">Relive the wonderful moments from our literary gatherings</p>
+                    
+                    <div class="gallery-grid">
+                        <div class="gallery-item">
+                            <div class="gallery-image">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="gallery-caption">
+                                <h4>Summer Book Club</h4>
+                                <p>June 2023 - Discussion of "The Midnight Library"</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <div class="gallery-image">
+                                <i class="fas fa-microphone"></i>
+                            </div>
+                            <div class="gallery-caption">
+                                <h4>Author Reading</h4>
+                                <p>May 2023 - Local author Sarah Johnson</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <div class="gallery-image">
+                                <i class="fas fa-pen-nib"></i>
+                            </div>
+                            <div class="gallery-caption">
+                                <h4>Writing Workshop</h4>
+                                <p>April 2023 - Creative writing techniques</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <div class="gallery-image">
+                                <i class="fas fa-book-reader"></i>
+                            </div>
+                            <div class="gallery-caption">
+                                <h4>Poetry Night</h4>
+                                <p>March 2023 - Open mic poetry readings</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Contact Page Content -->
+        <section id="contact-page" class="page-content">
+            <!-- Contact Page Header -->
+            <section class="page-header">
+                <div class="container">
+                    <h1 class="page-title">Get in Touch</h1>
+                    <p class="page-subtitle">We'd love to hear from you. Visit us, call, or send a message.</p>
+                </div>
+            </section>
+
+            <!-- Contact Content -->
+            <section class="contact-section">
+                <div class="container">
+                    <div class="contact-container">
+                        <!-- Contact Info -->
+                        <div class="contact-info">
+                            <div class="contact-card">
+                                <div class="contact-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <h3>Visit Us</h3>
+                                    <p>123 Book Street</p>
+                                    <p>Reading City, RC 12345</p>
+                                    <p class="hours">Open Daily: 7 AM - 9 PM</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-card">
+                                <div class="contact-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <h3>Call Us</h3>
+                                    <p>(123) 456-7890</p>
+                                    <p class="hours">Mon-Fri: 8 AM - 6 PM</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-card">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <h3>Email Us</h3>
+                                    <p>info@sipandflip.com</p>
+                                    <p>events@sipandflip.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-card">
+                                <div class="contact-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <h3>Hours</h3>
+                                    <p><strong>Monday - Friday:</strong> 7 AM - 9 PM</p>
+                                    <p><strong>Saturday:</strong> 8 AM - 10 PM</p>
+                                    <p><strong>Sunday:</strong> 8 AM - 8 PM</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contact Form --> 
+                         <div class="contact-form-container">
+                             <h2>Send Us a Message</h2>
+                              <form id="contactForm">
+                                 <div class="form-row"> 
+                                    <div class="form-group">
+                                         <label for="contactName">Full Name *</label> 
+                                         <input type="text" id="contactName" required>
+                                         </div>
+                                          <div class="form-group"> 
+                                            <label for="contactEmail">Email Address *</label> 
+                                            <input type="email" id="contactEmail" required> 
+                                        </div> 
+                                    </div> 
+                                    <div class="form-group"> 
+                                        <label for="contactSubject">Subject</label>
+                                         <input type="text" id="contactSubject"> 
+                                        </div> 
+                                        <div class="form-group"> 
+                                            <label for="contactMessage">Message *</label> 
+                                            <textarea id="contactMessage" rows="5" required></textarea> 
+                                        </div> 
+                                        <div class="form-group"> 
+                                            <label for="contactReason">Reason for Contact</label>
+                                             <select id="contactReason"> 
+                                                <option value="">Select a reason</option>
+                                                 <option value="general">General Inquiry</option>
+                                                  <option value="events">Event Information</option> 
+                                                  <option value="books">Book Orders</option>
+                                                   <option value="feedback">Feedback</option>
+                                                    <option value="other">Other</option>
+                                                 </select>
+                                                 </div> 
+                                                 <div class="form-group checkbox-group">
+                                                     <input type="checkbox" id="newsletterOptIn">
+                                                      <label for="newsletterOptIn">Subscribe to our newsletter for updates and special offers</label> 
+                                                    </div> 
+                                                    <div class="form-message" id="contactMessageStatus">
+
+                                                    </div> 
+                                                    <button type="submit" class="btn btn-primary">Send Message</button>
+                                                 </form>
+                         
+</div>
+ 
+                
+
+                    <!-- Map Placeholder -->
+                    <div class="map-container">
+                        <div class="map-placeholder">
+                            <i class="fas fa-map"></i>
+                            <h3>Find Us Here</h3>
+                            <p>123 Book Street, Reading City</p>
+                            <p class="map-note">Interactive map would be integrated here</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+        <section id="login-page" class="page-content">
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">My Account</h1>
+            <p class="page-subtitle">Join our community or log back in</p>
+        </div>
+    </section>
+    <div class="container">
+        <div class="auth-container">
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="loginTabBtn">Login</button>
+                <button class="auth-tab" id="signupTabBtn">Sign Up</button>
+            </div>
+            
+            <form id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox"> Remember me
+                    </label>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Login</button>
+            </form>
+
+            <form id="signupForm" class="auth-form">
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email Address</label>
+                    <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" placeholder="Create a password" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupConfirmPassword">Confirm Password</label>
+                    <input type="password" id="signupConfirmPassword" placeholder="Confirm your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+            </form>
+        </div>
+    </div>
+</section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Sip & Flip</h4>
+                    <p>The Book Café</p>
+                    <p>Where books and coffee create the perfect blend.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#" data-page="home">Home</a></li>
+                        <li><a href="#" data-page="books">Books</a></li>
+                        <li><a href="#" data-page="menu">Café Menu</a></li>
+                        <li><a href="#" data-page="events">Events</a></li>
+                        <li><a href="#" data-page="contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Book Street, Reading City</p>
+                    <p><i class="fas fa-phone"></i> (123) 456-7890</p>
+                    <p><i class="fas fa-envelope"></i> info@sipandflip.com</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Goodreads"><i class="fab fa-goodreads"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Sip & Flip - The Book Café. All rights reserved.</p>
+                <p>Project by: Fayrouz Ahmed Nabil | ID: 320240164 | Section 7</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript File -->
+     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
